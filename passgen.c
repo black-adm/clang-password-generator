@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-const char *random_stream = "/dev/random";
+const char *random_stream = "/dev/urandom";
 
 void generate_password(char *memory, int length)
 {
@@ -18,6 +18,8 @@ void generate_password(char *memory, int length)
   {
     *(memory + i) = fgetc(file);
   }
+
+  fclose(file);
 }
 
 int main(int argc, const char *argv[])
@@ -33,6 +35,11 @@ int main(int argc, const char *argv[])
 
   char *password = (char *)malloc(length);
   generate_password(password, length);
-  printf("Generated password:\n%s\n", password);
+  for (int i = 0; i < length; i++)
+  {
+    printf("%02x", (unsigned char)password[i]);
+  }
+  printf("\n");
+
   free(password);
 }
